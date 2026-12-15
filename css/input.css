@@ -75,6 +75,10 @@
 
 /* Base rules from the design: page colours, link style, heading font. */
 @layer base {
+  /* Full-width bands are 100vw, which includes the scrollbar and would add a sideways scroll. Clip it. */
+  html {
+    overflow-x: clip;
+  }
   body {
     margin: 0;
     background: var(--color-page);
