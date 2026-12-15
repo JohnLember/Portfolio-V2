@@ -1,0 +1,51 @@
+/* Our CSS source file. Tailwind reads this and writes the finished file to css/output.css.
+   Edit THIS file, never output.css. */
+
+/* Load Tailwind v4 (reset + all utility classes in one line). */
+@import "tailwindcss";
+
+/* Tell Tailwind which files to scan for the classes we use. */
+@source "../index.html";
+@source "../js";
+
+/* Design colours and fonts, copied from design/dark.html. Dark mode only for now.
+   Each name here becomes a class: --color-page gives bg-page, text-page, border-page, etc. */
+@theme {
+  --color-page: #0b0c10;      /* main background */
+  --color-hero: #07080b;      /* darker hero band */
+  --color-card: #14161c;      /* cards and nav pill */
+  --color-card-2: #1c1f27;    /* lighter card shade */
+  --color-line: #23262f;      /* thin borders */
+  --color-line-2: #2c303b;    /* outline text / stronger borders */
+  --color-ink: #f2f3f5;       /* main text */
+  --color-soft: #c4c8d1;      /* softer text */
+  --color-muted: #a1a7b4;     /* grey text */
+  --color-accent: #d4ff3f;    /* the lime highlight */
+
+  --font-heading: "Space Grotesk", sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+}
+
+/* Base rules from the design: page colours, link style, heading font. */
+@layer base {
+  body {
+    margin: 0;
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+  }
+  a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  a:hover {
+    color: var(--color-accent);
+  }
+  h1, h2, h3 {
+    font-family: var(--font-heading);
+    margin: 0;
+  }
+  p {
+    margin: 0;
+  }
+}
