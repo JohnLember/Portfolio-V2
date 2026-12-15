@@ -29,6 +29,13 @@
   --text-nav-name: 17px;                  /* "John Lember" in the nav */
   --text-arc: 88px;                       /* curved name in the hero */
   --text-headline: clamp(28px, 3vw, 40px);    /* hero headline, grows with the screen */
+  --text-label: 13px;                     /* small uppercase labels like "ABOUT ME" */
+  --text-lead: 17px;                      /* main paragraph text in cards */
+  --text-section: clamp(28px, 6vw, 40px); /* section headings: 28px on phones, 40px on desktop */
+  --tracking-label: 0.12em;               /* wide spacing for uppercase labels */
+  --leading-body: 1.7;                    /* roomy line height for paragraphs */
+  --radius-card-lg: 28px;                 /* big cards */
+  --radius-card: 22px;                    /* small cards */
   --tracking-logo: -0.06em;
   --tracking-name: -0.02em;
   --tracking-hero: -0.03em;
