@@ -17,13 +17,53 @@
   --color-card-2: #1c1f27;    /* lighter card shade */
   --color-line: #23262f;      /* thin borders */
   --color-line-2: #2c303b;    /* outline text / stronger borders */
+  --color-line-3: #5b6170;    /* outline button border */
   --color-ink: #f2f3f5;       /* main text */
   --color-soft: #c4c8d1;      /* softer text */
   --color-muted: #a1a7b4;     /* grey text */
   --color-accent: #d4ff3f;    /* the lime highlight */
 
+  /* Sizes, spacing and shapes from the design that Tailwind has no built-in name for.
+     Each one becomes a class: --text-body-sm gives text-body-sm, --tracking-logo gives tracking-logo, etc. */
+  --text-body-sm: 15px;                   /* buttons and info strip */
+  --text-nav-name: 17px;                  /* "John Lember" in the nav */
+  --text-arc: 88px;                       /* curved name in the hero */
+  --text-headline: clamp(28px, 3vw, 40px);    /* hero headline, grows with the screen */
+  --tracking-logo: -0.06em;
+  --tracking-name: -0.02em;
+  --tracking-hero: -0.03em;
+  --tracking-arc: -3px;
+  --leading-display: 1.1;                 /* tight line height for headings */
+  --radius-logo: 14px;                    /* rounded corners of the JLP tile */
+  --shadow-glow: 0 0 12px 3px rgba(212, 255, 63, 0.55);  /* lime glow on the trace dot */
+
   --font-heading: "Space Grotesk", sans-serif;
   --font-body: Inter, system-ui, sans-serif;
+}
+
+/* Responsive sizes that need min/max/clamp/calc (no built-in Tailwind class), given short names. */
+@utility full-bleed {            /* band as wide as the screen, even inside a narrower column */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+}
+@utility hero-pad-x {            /* side padding that lines the content up with the 1200px column */
+  padding-inline: max(24px, calc(50vw - 576px));
+}
+@utility hero-pad-y {            /* top/bottom padding that grows with the screen */
+  padding-block: clamp(24px, 4vw, 48px);
+}
+@utility glow-width {            /* width of the glowing edge drawings */
+  width: min(30vw, 460px);
+}
+@utility arc-width {             /* width of the curved name */
+  width: min(960px, 96vw);
+}
+
+/* Hero photo fades to transparent at the bottom so it melts into the band.
+   (Tailwind has no short class for this, so it lives here. The -webkit- line is for older Safari.) */
+.hero-photo {
+  -webkit-mask-image: linear-gradient(#000 55%, transparent 96%);
+  mask-image: linear-gradient(#000 55%, transparent 96%);
 }
 
 /* Base rules from the design: page colours, link style, heading font. */
