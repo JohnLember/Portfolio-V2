@@ -35,6 +35,10 @@
   --tracking-label: 0.12em;               /* wide spacing for uppercase labels */
   --leading-body: 1.7;                    /* roomy line height for paragraphs */
   --text-title: 26px;                     /* job titles */
+  --text-logo-lg: 21px;                   /* "JLP" in the contact card */
+  --text-cta: clamp(36px, 8vw, 56px);     /* contact heading: 36px on phones, 56px on desktop */
+  --leading-cta: 1.02;
+  --tracking-cta: -0.04em;
   --text-project: 28px;                   /* project names */
   --radius-shot: 18px;                    /* rounded corners of screenshot boxes */
   --leading-list: 1.6;                    /* bullet points */
